@@ -90,9 +90,9 @@ public class AutoDrive {
     private static final Double gearRatio = 20.0;                  // Rev HD Hex 20:1
     private static final Double countsPerRevolution = 560.0;         // Rev HD Hex 20:1
 
-    private static final Double scaleFactor = 25.46;
+    private static final Double scaleFactor = 1.23;
 
-    private static final Double countsPerInch = countsPerRevolution / wheelCircumference;
+    private static final Double countsPerInch = (countsPerRevolution / wheelCircumference) / scaleFactor;
     //private static final Double countsPerInch = ((countsPerRotation * gearRatio) / wheelCircumference) / scaleFactor;
 
     private PinpointOdometry odometry;

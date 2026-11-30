@@ -157,12 +157,10 @@ public class AutoMainOld extends LinearOpMode {
     /***************************************/
     private static final Double wheelCircumference = 4.0 * Math.PI;
     private static final Double gearRatio = 20.0;                  // Rev HD Hex 20:1
-    private static final Double countsPerRotation = 560.0;         // Rev HD Hex 20:1
-    private static final Double scaleFactor = 17.0;                 // need to find scale factor!!!
+    private static final Double countsPerRotation = 560.0;         // Rev HD Hex 20:
     private static final Double strafeFactor = 1.0;
-    private static final Double countsPerInch = countsPerRotation / wheelCircumference / gearRatio * scaleFactor;
 
-
+    private static final Double countsPerInch = countsPerRotation / wheelCircumference;
     // Gobal Variables
     private static Double noPower = 0.0;
     private static Double quarterPower = 0.25;
@@ -478,7 +476,7 @@ public class AutoMainOld extends LinearOpMode {
         switch (park) {
             case PARK_PATTERN_FRONTSTAGE:
 
-                autoDrive.driveForward(15.0, halfPower);
+                autoDrive.driveForward(5.0, halfPower);
 
                 sleep(3000);
 
