@@ -97,17 +97,6 @@ public class AutoMainOld extends LinearOpMode {
     // private PIDFController velocityController;
 
     // Create other motors
-    //
-    private DcMotor intakeMoto;
-
-
-    // Create all servos
-
-
-    // This declares the IMU needed to get the current direction the robot is facing
-
-    // Create color sensor
-    private NormalizedColorSensor color;
 
     // Create Limelight
     private Limelight3A limeLight;
@@ -155,13 +144,7 @@ public class AutoMainOld extends LinearOpMode {
     /***************************************/
     /* Variables for driving with Encoders */
     /***************************************/
-    private static final Double wheelCircumference = 4.0 * Math.PI;
-    private static final Double gearRatio = 20.0;                  // Rev HD Hex 20:1
-    private static final Double countsPerRotation = 560.0;         // Rev HD Hex 20:
-    private static final Double strafeFactor = 1.0;
-
-    private static final Double countsPerInch = countsPerRotation / wheelCircumference;
-    // Gobal Variables
+    // Global Variables
     private static Double noPower = 0.0;
     private static Double quarterPower = 0.25;
     private static Double oneThirdPower = 0.34;
@@ -200,30 +183,7 @@ public class AutoMainOld extends LinearOpMode {
 
 
     //set pushBallFront servo down and up position
-    // check for color ball - norm colors for green and red RBG
-
-    //***********************************************************
-    /* Calibration Numbers for color sensor values in classroom
-
-         Note: need to be calibrated at each event!!!
-
-         Green Ball:
-              Red   Min: 0.40      Max: 0.45
-              Green Min: 0.722     Max: 0.825
-              Blue  Min: 0.211     Max: 0.41
-
-         Purple Ball:
-              Red   Min: 0.64      Max: 0.74
-              Green Min: 0.54      Max: 0.58
-              Blue  Min: 0.327     Max: 0.352
-
-         No Ball:
-              Red   Min: 0.143     Max: 0.148
-              Green Min: 0.159     Max: 0.161
-              Blue  Min: 0.086     Max: 0.087
-
-    */
-    //***********************************************************// greater than
+    // check for color ball - norm colors for green and red RB
 
 
     // Global Variables to  Game Specific Information
@@ -239,10 +199,10 @@ public class AutoMainOld extends LinearOpMode {
     /*                                                                                         */
     /* This function is use to select the automous code to be executed for this match          */
     /* Game pad 1 is used and the following buttons are used for selection:                    */
-    /*      a - Red Goal                                                                       */
-    /*      b - Red Audiance                                                                   */
-    /*      x - Blue Goal                                                                      */
-    /*      y - Blue Audiance                                                                  */
+    /*      a - PARK FRONTSTAGE                                                                */
+    /*      b - PARK BACKSTAGE                                                                 */
+    /*      x - NOT USED                                                                       */
+    /*      y - NOT USED                                                                       */
     /*******************************************************************************************/
 
     private Park SelectPark()
@@ -328,7 +288,7 @@ public class AutoMainOld extends LinearOpMode {
             {
                 delayTimeMilliseconds -= 1000;
 
-                // ensure delay time does not go negetive
+                // ensure delay time does not go negative
                 if (delayTimeMilliseconds < 0)
                 {
                     delayTimeMilliseconds = 0;
@@ -397,7 +357,6 @@ public class AutoMainOld extends LinearOpMode {
 
 
         //map sensor
-        //color = hardwareMap.get(NormalizedColorSensor.class, "colorSensor");
         //color.setGain(10);  // increase sensitivity of the color sensor
 
         VoltSens = hardwareMap.voltageSensor.get("Control Hub");
@@ -419,7 +378,7 @@ public class AutoMainOld extends LinearOpMode {
         // Map LimeLight
         //limeLight = hardwareMap.get(Limelight3A.class, "limelight");
 
-        // Create local variable to store selected automous mode
+        // Create local variable to store selected autonomous mode
         // and amount of delay time
         Integer delayTimeMilliseconds = 0;      // variable to store how long to delay before starting automous
 
@@ -428,7 +387,7 @@ public class AutoMainOld extends LinearOpMode {
         telemetry.update();
 
         /*********************************************/
-        /* Select Automous Mode, and Delay time      */
+        /* Select Autonomous Mode, and Delay time      */
         /*********************************************/
         park = SelectPark();
         delayTimeMilliseconds = SelectDelayTime();
@@ -436,7 +395,7 @@ public class AutoMainOld extends LinearOpMode {
         // limeLight.start();
 
         /**********************************************************/
-        /* All required data entered.  Automous is initialized.     */
+        /* All required data entered.  Autonomous is initialized.     */
         /**********************************************************/
         telemetry.addData("Status", "Initialized");
         telemetry.addData("mode","waiting for start");
@@ -480,6 +439,8 @@ public class AutoMainOld extends LinearOpMode {
 
                 sleep(3000);
 
+                autoDrive.strafeLeft(5.0, halfPower);
+
 
                 //strafe left
                 //autoDrive.setDrivePower(-oneThirdPower,quarterPower, oneThirdPower, -quarterPower);
@@ -497,7 +458,14 @@ public class AutoMainOld extends LinearOpMode {
                 break;
 
             case PARK_PATTERN_BACKSTAGE:
-                    //strafe right
+
+                autoDrive.driveForward(5.0, halfPower);
+
+                sleep(3000);
+
+                autoDrive.strafeRight(5.0, halfPower);
+
+                //strafe right
                 //autoDrive.setDrivePower(oneThirdPower,-quarterPower, -oneThirdPower, quarterPower);
 
                 //sleep(400);

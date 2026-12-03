@@ -73,12 +73,6 @@ public class TeleOpMain extends LinearOpMode {
 
   private MotorsClass motors = new MotorsClass();
   // Create other motors
-  //
-
-  // Create all servos
-
-  // Create color sensor
-  private NormalizedColorSensor color;
 
   // Create Limelight
   private Limelight3A limeLight;
@@ -354,7 +348,9 @@ public class TeleOpMain extends LinearOpMode {
 // GamePad 1 Usage
 //
 //  Axis
-
+//
+//                          |
+//  field oriented drive    V
 //   left_stick_x  = strafe drive
 //   left_stick_y  = forward/back drive
 //   right_stick_x = rotate

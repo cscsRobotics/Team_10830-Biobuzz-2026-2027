@@ -7,7 +7,6 @@ import org.firstinspires.ftc.teamcode.pedro.procedures.PinpointTuner;
 import com.pedropathing.tuning.autotune.Tuner;
 public class Tuning {
     // Tuners go here
-
     @Tuner
     public static Procedure mecanumTuner() {
         return new MecanumTuner();
@@ -17,6 +16,7 @@ public class Tuning {
     public static Procedure pinpointTuner() {
         return new PinpointTuner();
     }
+
 
 }
 
