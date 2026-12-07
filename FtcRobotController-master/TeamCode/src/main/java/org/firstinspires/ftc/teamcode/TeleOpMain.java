@@ -67,9 +67,9 @@ import java.util.List;
 @TeleOp(name = "TeleOpMain (Blocks to Java)", group = "Drive")
 public class TeleOpMain extends LinearOpMode {
 
-  FieldOrientatedDrive drive = new FieldOrientatedDrive();
+  //FieldOrientatedDrive drive = new FieldOrientatedDrive();
   //tankdrive commented out
-  //private TankDrive tankDrive = new TankDrive();
+  private TankDrive tankDrive = new TankDrive();
 
   private MotorsClass motors = new MotorsClass();
   // Create other motors
@@ -142,8 +142,8 @@ public class TeleOpMain extends LinearOpMode {
   @Override
   public void runOpMode() {
 
-    drive.init(hardwareMap);
-    //tankDrive.init(hardwareMap);
+    //drive.init(hardwareMap);
+    tankDrive.init(hardwareMap);
     motors.init(hardwareMap);
 
 
@@ -219,27 +219,29 @@ public class TeleOpMain extends LinearOpMode {
       motors.pusherUpperMech(gamepad1);
       telemetry.update();
 
-      //tankDrive commented out
+      //tankDrive controls
 
-      //double leftPower = -gamepad1.left_stick_y;
-      //double rightPower = -gamepad1.right_stick_y;
+      double leftPower = -gamepad1.left_stick_y;
+      double rightPower = -gamepad1.right_stick_y;
 
-      //tankDrive.tankDrive(leftPower, rightPower);
+      tankDrive.tankDrive(leftPower, rightPower);
 
       //establish FieldOrientatedDrive controls from java class
-      double forward = -gamepad1.left_stick_y;
-      double strafe = gamepad1.left_stick_x;
-      double rotate = gamepad1.right_stick_x;
+      //double forward = -gamepad1.left_stick_y;
+      //double strafe = gamepad1.left_stick_x;
+      //double rotate = gamepad1.right_stick_x;
 
       // Apply a deadzone of 0.05 (adjust as needed for your controller)
-      if (Math.abs(forward) < 0.05) forward = 0.0;
-      if (Math.abs(strafe) < 0.05) strafe = 0.0;
-      if (Math.abs(rotate) < 0.05) rotate = 0.0;
+      //if (Math.abs(forward) < 0.05) forward = 0.0;
+      //if (Math.abs(strafe) < 0.05) strafe = 0.0;
+      //if (Math.abs(rotate) < 0.05) rotate = 0.0;
 
-      drive.driveFieldRelative(forward, strafe, rotate);
+      //drive.driveFieldRelative(forward, strafe, rotate);
 
 
       // Display Pinpoint Odometry telemetry
+
+      /*
       if (gamepad1.back) {
         drive.resetHeading();
       }
@@ -252,7 +254,7 @@ public class TeleOpMain extends LinearOpMode {
       boolean pinpointHealthy = !Double.isNaN(drive.getOdometry().getHeadingDegrees());
       telemetry.addData("Odometry Source", pinpointHealthy ? "Pinpoint (Primary)" : "Control Hub IMU (Backup!)");
 
-      telemetry.update();
+      telemetry.update(); */
       // Updates the button history
       
         /* NormalizedRGBA ballColor = color.getNormalizedColors();
@@ -349,12 +351,12 @@ public class TeleOpMain extends LinearOpMode {
 //
 //  Axis
 //
-//                          |
-//  field oriented drive    V
-//   left_stick_x  = strafe drive
-//   left_stick_y  = forward/back drive
-//   right_stick_x = rotate
-//   right_stick_y = not used
+//
+//  tank drive
+//   left_stick_x  = N/A
+//   left_stick_y  = left side power
+//   right_stick_x = N/A
+//   right_stick_y = right side power
 //
 //  Buttons
 //    a = shooting
