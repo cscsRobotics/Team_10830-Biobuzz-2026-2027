@@ -222,7 +222,7 @@ public class TeleOpMain extends LinearOpMode {
       //tankDrive controls
 
      double leftPower = -gamepad1.left_stick_y;
-double rightPower = -gamepad1.right_stick_y;
+     double rightPower = -gamepad1.right_stick_y;
 
 // Apply deadzone
 if (Math.abs(leftPower) < 0.06) {
@@ -358,6 +358,8 @@ telemetry.update();
       }
 
     }
+tankDrive.stop();
+
   }
 
 }
