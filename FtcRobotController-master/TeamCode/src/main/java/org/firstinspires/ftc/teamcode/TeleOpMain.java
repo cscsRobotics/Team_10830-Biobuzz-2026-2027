@@ -221,25 +221,18 @@ public class TeleOpMain extends LinearOpMode {
 
       //tankDrive controls
 
-     double leftPower = -gamepad1.left_stick_y;
-     double rightPower = -gamepad1.right_stick_y;
+     double rawLeft = -gamepad1.left_stick_y;
+double rawRight = -gamepad1.right_stick_y;
 
-// Apply deadzone
-if (Math.abs(leftPower) < 0.06) {
-    leftPower = 0.0;
-}
-
-if (Math.abs(rightPower) < 0.06) {
-    rightPower = 0.0;
-}
+double leftPower = Math.abs(rawLeft) < 0.06 ? 0.0 : rawLeft;
+double rightPower = Math.abs(rawRight) < 0.06 ? 0.0 : rawRight;
 
 tankDrive.tankDrive(leftPower, rightPower);
 
-// Diagnostic telemetry
-telemetry.addData("Left Stick", "%.3f", leftPower);
-telemetry.addData("Right Stick", "%.3f", rightPower);
-telemetry.addData("Left Motor Power", "%.3f", leftPower);
-telemetry.addData("Right Motor Power", "%.3f", rightPower);
+telemetry.addData("Raw Left Stick", "%.3f", rawLeft);
+telemetry.addData("Raw Right Stick", "%.3f", rawRight);
+telemetry.addData("Left Command", "%.3f", leftPower);
+telemetry.addData("Right Command", "%.3f", rightPower);
 telemetry.update();
 
       //establish FieldOrientatedDrive controls from java class
