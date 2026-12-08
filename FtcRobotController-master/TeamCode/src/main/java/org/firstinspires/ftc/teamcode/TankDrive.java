@@ -21,6 +21,7 @@ public class TankDrive {
 
 
     public void init(HardwareMap hardwareMap) {
+     
         frontLeftDrive = hardwareMap.get(DcMotor.class, "FLMoto");
         backLeftDrive = hardwareMap.get(DcMotor.class, "BLMoto");
         frontRightDrive = hardwareMap.get(DcMotor.class, "FRMoto");
@@ -40,6 +41,13 @@ public class TankDrive {
 
         backRightDrive.setDirection(DcMotorSimple.Direction.FORWARD);
         backRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+        frontLeftDrive.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        frontRightDrive.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        backLeftDrive.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        backRightDrive.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+        stop();
 
     }
 
