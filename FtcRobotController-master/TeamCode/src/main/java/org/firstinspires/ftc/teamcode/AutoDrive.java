@@ -273,6 +273,8 @@ public class AutoDrive {
                         Math.abs(frontRightDrive.getCurrentPosition())) / 2.0)
                         < Math.abs(counts)) {
 
+            pinpoint.update();
+
             double correction = checkDirection();
 
             setDrivePower(FLpower - correction, FRpower + correction, BLpower - correction,BRpower + correction
