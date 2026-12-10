@@ -22,10 +22,10 @@ public class TankDrive {
 
     public void init(HardwareMap hardwareMap) {
      
-        frontLeftDrive = hardwareMap.get(DcMotor.class, "FLMoto");
-        backLeftDrive = hardwareMap.get(DcMotor.class, "BLMoto");
-        frontRightDrive = hardwareMap.get(DcMotor.class, "FRMoto");
-        backRightDrive = hardwareMap.get(DcMotor.class, "BRMoto");
+        frontLeftDrive = hardwareMap.get(DcMotor.class, "FLMoto"); //port 2
+        backLeftDrive = hardwareMap.get(DcMotor.class, "BLMoto"); //port 1
+        frontRightDrive = hardwareMap.get(DcMotor.class, "FRMoto"); //port 3
+        backRightDrive = hardwareMap.get(DcMotor.class, "BRMoto"); //port 0
 
         //odometry computer configuration
 

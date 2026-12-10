@@ -25,11 +25,11 @@ public class MotorsClass {
     public void init(HardwareMap hardwareMap) {
 
         // map motors for ball intake and fly wheels
-        intakeMotor = hardwareMap.get(DcMotor.class,"intake");
+        intakeMotor = hardwareMap.get(DcMotor.class,"intake");//port 0 expansion hub
 
-        flyWheelMotor = hardwareMap.get(DcMotorEx.class,"flyWheelMotor");
+        flyWheelMotor = hardwareMap.get(DcMotorEx.class,"flyWheelMotor"); //port 2 expansion hub
 
-        pusherUpper = hardwareMap.get(DcMotor.class, "pusherUpper");
+        pusherUpper = hardwareMap.get(DcMotor.class, "pusherUpper"); //port 1 expansion hub goBilda motor
 
 
         intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
