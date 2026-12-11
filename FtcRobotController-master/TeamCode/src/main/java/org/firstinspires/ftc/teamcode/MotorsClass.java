@@ -37,7 +37,7 @@ public class MotorsClass {
         intakeMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        flyWheelMotor.setDirection(DcMotorSimple.Direction.FORWARD);
+        flyWheelMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         flyWheelMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         flyWheelMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
@@ -88,7 +88,7 @@ public class MotorsClass {
 
         // 3. Set the motor to full power (1.0) or off (0.0)
         if (motorRunning) {
-            flyWheelMotor.setPower(0.95); // 1.0 means 100% power
+            flyWheelMotor.setPower(0.75); // 1.0 means 100% power
         } else {
             flyWheelMotor.setPower(0.0);
         }
